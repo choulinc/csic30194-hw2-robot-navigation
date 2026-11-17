@@ -1,0 +1,26 @@
+@prefix hw2: <http://taica.course/hw2/ontology#> .
+@prefix sh:  <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+
+hw2:FeasibleEdgeShape a sh:NodeShape ;
+    sh:targetClass hw2:Edge ;
+    sh:property [
+        sh:path hw2:obstacleClearance ; sh:datatype xsd:double ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:minInclusive "0.22"^^xsd:double ;
+        sh:message "The edge must keep at least 0.22 m obstacle clearance."@en
+    ] ;
+    sh:property [
+        sh:path hw2:entersRestrictedZone ; sh:class hw2:RestrictedZone ;
+        sh:node [ sh:property [
+            sh:path hw2:containsGoal ; sh:datatype xsd:boolean ;
+            sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue true
+        ] ] ;
+        sh:message "Every entered restricted zone must contain the selected goal."@en
+    ] ;
+    sh:property [
+        sh:path hw2:entersPersonalSpace ; sh:maxCount 0 ;
+        sh:message "An edge must not intersect any person's closed personal space."@en
+    ] .
+

@@ -1,0 +1,23 @@
+# Local environments and caches
+.venv/
+.pixi/
+__pycache__/
+*.py[cod]
+.DS_Store
+
+# Simulation assets and verification output
+/replica_v1/
+/part2_output/
+/part1_output/*/planning_stats.json
+
+# Local authoring, audit and packaging files
+/artifacts/
+/tools/
+/docs/
+/report_figures/
+/latex_build/
+/report_status.json
+*.tex
+*.log
+*.zip
+*.sha256
