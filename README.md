@@ -1,40 +1,30 @@
-# HW2: A Robot Navigation Framework
+# HW2: Robot Navigation
 
-Student ID: **B123245028**
+![Robot navigation with planned route and camera view](media/navigation.gif)
 
-This submission includes the filtered map, ten planner-generated RDF records,
-planning source, SHACL feasibility rules and the English report.
+RRT planning with SHACL validation. The animation follows a verified route
+to a sofa, with the travelled path beside the robot's camera view.
 
-## Reproducing the results
+All **10 test cases pass**, with **zero collisions**. The largest final distance
+to the target object is **0.77 m**.
 
-Use the supplied `hw2` scaffold from course commit
-`9ec6d2903f45a854e66b07c0d294186c96082488`. Copy the contents of
-`B123245028_hw2/` into its `hw2/` directory. Keep the supplied scene utilities,
-test cases, semantic scan, ontology schema, structural rules and verifier.
-Use the course Habitat environment and Replica apartment scene;
-`requirements.txt` lists the tested Python dependencies.
+[Report](report.pdf) and [video](media/navigation.mp4).
 
-To verify the included map and records:
+## Run
+
+Copy these files into the [course template](https://github.com/HCIS-Lab/physicalai26-hw/tree/main/hw2)'s
+`hw2/` directory. Use the course Habitat-Sim environment and Replica scene.
+
+Verify the included map and planning records:
 
 ```bash
-cd physicalai26-hw/hw2
 python part2_verification/main.py --no-draw
 ```
 
-To regenerate the map and all ten planning records before verification:
+To regenerate the map and routes first:
 
 ```bash
 python part1_planning/map_processor.py
 python part1_planning/main.py --seed 0
 python part2_verification/main.py --no-draw
 ```
-
-The shared settings are 0.22 m obstacle clearance, 0.35 m RRT steps,
-20% goal sampling and seed 0, with a separate random stream for each case.
-Goal selection uses the semantic scan and map. Every evaluated candidate is
-recorded before SHACL validation, including rejected edges. Records use
-N-Triples syntax, a valid subset of Turtle that preserves double precision.
-
-The supplied verifier passes all four visible checks in all ten cases, with
-zero collisions and a largest reported final object distance of 0.77 m.
-See `report.pdf` for the method, experiments, all ten routes and limitations.
